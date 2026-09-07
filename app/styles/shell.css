@@ -40,6 +40,7 @@
 
 main { width: min(1440px, 100%); margin: 0 auto; padding: clamp(18px, 3vw, 40px); }
 [data-stage-heading]:focus, [data-story-heading]:focus { outline: 4px solid var(--focus); outline-offset: 6px; border-radius: 4px; }
+[data-stage-heading], [data-story-heading] { scroll-margin-top: 18px; }
 
 .start-screen {
   display: grid;

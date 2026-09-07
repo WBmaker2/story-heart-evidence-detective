@@ -89,7 +89,7 @@ export function ReviewPanel({
         <button className="button button-secondary" type="button" onClick={onRevise}>
           다시 살펴보기
         </button>
-        <button className="button button-primary" type="button" onClick={onNext}>
+        <button className="button button-primary gi-pulse" type="button" onClick={onNext}>
           {run === "tutorial" ? "첫 사건 시작" : caseIndex === 5 ? "내가 살핀 기록 보기" : "다음 사건"}
           <ArrowIcon />
         </button>

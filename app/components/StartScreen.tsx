@@ -16,7 +16,7 @@ export function StartScreen({ onTutorial, onSkipTutorial }: StartScreenProps) {
           같은 장면에도 여러 생각이 생길 수 있어요.
         </p>
         <div className="start-actions">
-          <button className="button button-primary" type="button" onClick={onTutorial}>
+          <button className="button button-primary gi-pulse" type="button" onClick={onTutorial}>
             연습 사건 시작
             <ArrowIcon />
           </button>

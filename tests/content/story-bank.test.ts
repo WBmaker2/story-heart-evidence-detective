@@ -60,9 +60,9 @@ test("update history keeps the development release and leads with the newest imp
     summary: "이야기 7편과 근거 기반 복수 해석 판정 자료를 처음 만들었어요.",
   });
   assert.deepEqual(updateHistory[0], {
-    date: "2026-07-16",
-    version: "1.1.8",
+    date: "2026-09-07",
+    version: "1.1.9",
     kind: "개선",
-    summary: "모바일 사건 이동과 문장 다시 읽기를 고치고, 쉬운 말과 자세한 활동 기록을 더했어요.",
+    summary: "단계가 바뀌면 지금 할 곳이 바로 보이게 하고, 단서 안내와 중요한 버튼을 더 알기 쉽게 다듬었어요.",
   });
 });

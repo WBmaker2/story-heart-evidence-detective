@@ -64,4 +64,7 @@ test("the work panel does not introduce a second set of step numbers", async () 
   assert.doesNotMatch(panel, /<h3><span>\d<\/span>/);
   assert.match(panel, /지금은 마음이나 생각 하나만 고르면 돼요/);
   assert.match(panel, /단서는 다음 화면에서 두 장 고를 거예요/);
+  assert.match(panel, /고른 마음과 이어지는 단서 카드 두 장을 골라 보세요\. 같은 종류의 카드 두 장도 괜찮아요\./);
+  assert.doesNotMatch(panel, /서로 다른 단서 카드 두 장을 고르세요\. 행동끼리처럼/);
+  assert.match(panel, /마음 한 가지와 단서 카드 두 장이 필요해요\./);
 });

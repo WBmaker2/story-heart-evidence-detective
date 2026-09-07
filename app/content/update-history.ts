@@ -7,6 +7,12 @@ export interface UpdateHistoryEntry {
 
 export const updateHistory: readonly UpdateHistoryEntry[] = [
   {
+    date: "2026-09-07",
+    version: "1.1.9",
+    kind: "개선",
+    summary: "단계가 바뀌면 지금 할 곳이 바로 보이게 하고, 단서 안내와 중요한 버튼을 더 알기 쉽게 다듬었어요.",
+  },
+  {
     date: "2026-07-16",
     version: "1.1.8",
     kind: "개선",

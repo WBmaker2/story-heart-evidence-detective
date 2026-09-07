@@ -15,6 +15,8 @@ test("phase changes target a visible programmatic heading instead of the outline
   assert.match(app, /querySelector<HTMLElement>\("\[data-stage-heading\]"\)/);
   assert.match(app, /querySelector<HTMLElement>\("\[data-story-heading\]"\)/);
   assert.match(app, /scrollIntoView\(\{ block: "start", behavior: "auto" \}\)/);
+  assert.match(app, /const stageHeading = document\.querySelector<HTMLElement>\("\[data-stage-heading\]"\)/);
+  assert.match(app, /stageHeading\?\.scrollIntoView\(\{ block: "start", behavior: "auto" \}\)/);
   assert.doesNotMatch(app, /mainRef\.current\?\.focus/);
   assert.match(investigation, /data-stage-heading/);
   assert.ok((investigation.match(/data-stage-heading/g) ?? []).length >= 3);
@@ -53,4 +55,20 @@ test("global CSS preserves keyboard, 320px, motion, color, and touch contracts",
   assert.match(cases, /@media \(max-width:\s*960px\)[\s\S]*\.story-paper\s*\{[^}]*position:\s*static/s);
   assert.match(cases, /\.story-paper h1\s*\{[^}]*scroll-margin-top:/s);
   assert.match(cases, /@media \(max-width:\s*700px\)[\s\S]*\.choice-grid, \.evidence-grid\s*\{[^}]*grid-template-columns:\s*1fr/s);
+});
+
+test("important learner progression actions have a reduced-motion-safe gi-pulse", async () => {
+  const [globals, startScreen, investigation, review] = await Promise.all([
+    readFile(new URL("globals.css", appRoot), "utf8"),
+    readFile(new URL("components/StartScreen.tsx", appRoot), "utf8"),
+    readFile(new URL("components/InvestigationPanel.tsx", appRoot), "utf8"),
+    readFile(new URL("components/ReviewPanel.tsx", appRoot), "utf8"),
+  ]);
+
+  assert.match(globals, /\.gi-pulse::after/);
+  assert.match(globals, /@keyframes gi-pulse-aura/);
+  assert.match(globals, /prefers-reduced-motion:\s*reduce[\s\S]*\.gi-pulse::after[\s\S]*animation:\s*none/s);
+  assert.match(startScreen, /button-primary gi-pulse/);
+  assert.match(investigation, /button-primary gi-pulse/);
+  assert.match(review, /button-primary gi-pulse/);
 });

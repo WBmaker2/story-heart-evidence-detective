@@ -76,7 +76,7 @@ export function InvestigationPanel(props: InvestigationPanelProps) {
     <section className="investigation-paper" aria-labelledby="investigation-title">
       <div className="case-heading">
         <span className="case-label">{run === "tutorial" ? "연습 사건" : `사건 ${caseIndex + 1} / 6`}</span>
-        <h2 id="investigation-title">{getInvestigationStagePrompt(story, stage)}</h2>
+        <h2 id="investigation-title" data-stage-heading tabIndex={-1}>{getInvestigationStagePrompt(story, stage)}</h2>
       </div>
 
       {stage === "reading" ? (
@@ -84,7 +84,7 @@ export function InvestigationPanel(props: InvestigationPanelProps) {
           <SearchIcon size={48} />
           <h3 data-stage-heading tabIndex={-1}>먼저 이야기를 천천히 읽어 보세요</h3>
           <p>밑줄을 긋거나 따로 적지 않아도 괜찮아요. 왼쪽의 장면을 기억해 두면 돼요.</p>
-          <button className="button button-primary" type="button" onClick={onContinue}>
+          <button className="button button-primary gi-pulse" type="button" onClick={onContinue}>
             마음 살피러 가기 <ArrowIcon />
           </button>
         </div>
@@ -110,7 +110,7 @@ export function InvestigationPanel(props: InvestigationPanelProps) {
               ))}
             </div>
           </fieldset>
-          <button className="button button-primary panel-action" type="button" onClick={onContinue} disabled={!mindId}>
+          <button className="button button-primary panel-action gi-pulse" type="button" onClick={onContinue} disabled={!mindId}>
             단서 찾으러 가기 <ArrowIcon />
           </button>
         </>
@@ -124,7 +124,7 @@ export function InvestigationPanel(props: InvestigationPanelProps) {
           </div>
           <fieldset className="choice-fieldset evidence-choices">
             <legend data-stage-heading tabIndex={-1}>단서 2개 고르기 <small>{evidenceCardIds.length} / 2</small></legend>
-            <p className="field-help">앞에서 고른 마음과 이어지는 서로 다른 단서 카드 두 장을 고르세요. 행동끼리처럼 같은 종류도 괜찮아요.</p>
+            <p className="field-help">고른 마음과 이어지는 단서 카드 두 장을 골라 보세요. 같은 종류의 카드 두 장도 괜찮아요.</p>
             <div className="evidence-grid">
               {story.evidenceCards.map((card) => {
                 const checked = evidenceCardIds.includes(card.id);
@@ -146,10 +146,10 @@ export function InvestigationPanel(props: InvestigationPanelProps) {
             <DraftSentence story={story} registry={registry} mindId={mindId} evidenceCardIds={evidenceCardIds} />
           </div>
           <p className="submit-help" id="submit-help">
-            {completed ? "마음 한 가지와 단서 두 장이 준비됐어요." : "마음 한 가지와 서로 다른 단서 카드 두 장이 필요해요."}
+            {completed ? "마음 한 가지와 단서 두 장이 준비됐어요." : "마음 한 가지와 단서 카드 두 장이 필요해요."}
           </p>
           <button
-            className="button button-primary panel-action"
+            className="button button-primary panel-action gi-pulse"
             type="button"
             disabled={!completed}
             aria-describedby="submit-help"

@@ -42,9 +42,9 @@ export function InvestigationApp() {
       return;
     }
     if (previousStage.current !== state.stage) {
-      document
-        .querySelector<HTMLElement>("[data-stage-heading]")
-        ?.focus({ preventScroll: true });
+      const stageHeading = document.querySelector<HTMLElement>("[data-stage-heading]");
+      stageHeading?.focus({ preventScroll: true });
+      stageHeading?.scrollIntoView({ block: "start", behavior: "auto" });
       previousStage.current = state.stage;
     }
     previousStoryId.current = storyId;
